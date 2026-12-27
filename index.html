@@ -5349,8 +5349,13 @@
 
     async function handleGoogleOAuthCallback(tokenResponse) {
       if (tokenResponse.error) {
-        updateGoogleAuthStatus('Ошибка: ' + tokenResponse.error, 'text-rose-400');
-        showGlassToast('Ошибка авторизации: ' + tokenResponse.error);
+        if (tokenResponse.error === 'origin_mismatch') {
+          updateGoogleAuthStatus('Добавь https://fulloran.github.io в Authorized JavaScript origins', 'text-rose-400');
+          showGlassToast('Google: origin_mismatch — разреши origin https://fulloran.github.io в Google Cloud Console');
+        } else {
+          updateGoogleAuthStatus('Ошибка: ' + tokenResponse.error, 'text-rose-400');
+          showGlassToast('Ошибка авторизации: ' + tokenResponse.error);
+        }
         return;
       }
       googleAccessToken = tokenResponse.access_token;
