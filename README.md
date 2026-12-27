@@ -10,9 +10,16 @@
 
 Открой **Настройки** (шестерёнка) → **Gemini AI** → вставь свой ключ Gemini API и нажми «Сохранить ключ». Ключ хранится только в этом браузере (`localStorage`), в репозиторий не попадает. Простые команды работают и без ключа.
 
-## Google Classroom (OAuth)
+## Google Classroom (публичный сайт, для всех)
 
-Для входа через Google добавь `https://fulloran.github.io` в **Authorized JavaScript origins** OAuth-клиента в Google Cloud Console.
+Синхронизация работает без сервера: приложение обращается к `classroom.googleapis.com` напрямую из браузера с токеном пользователя. Задания каждого пользователя хранятся только в его `localStorage`.
+
+Чтобы войти, каждому пользователю нужен свой **Google OAuth Client ID** (веб-приложение, включённый Google Classroom API):
+1. https://console.cloud.google.com/apis/credentials → **Создать учетные данные → Идентификатор клиента OAuth → Веб-приложение**.
+2. В **Authorized JavaScript origins** добавить `https://fulloran.github.io`.
+3. Вставить Client ID в окне «Синхронизация Google Classroom» → **Сохранить** → **Войти через Google и синхронизировать**.
+
+Вкладка «Умный импорт текста» разбирает скопированный из Classroom список через Gemini по ключу из настроек (или через локальный сервер, если он запущен).
 
 ## Локальный сервер (опционально)
 
