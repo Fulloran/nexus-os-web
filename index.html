@@ -1371,7 +1371,7 @@
       <div id="crSyncPaneOauth" class="space-y-4">
         <div class="p-3.5 rounded-xl bg-[color:rgb(var(--accent))]/10 border border-[color:rgb(var(--accent))]/20 text-xs text-[color:rgb(var(--accent-soft))]">
           <div class="font-semibold text-white mb-1">🔗 Как работает авто-синхронизация:</div>
-          <div>Сайт подключается к вашему аккаунту Google через официальный Google Identity API и читает курсы, опубликованные работы и статус сдачи студента.</div>
+          <div>Сайт подключается к вашему аккаунту Google через официальный Google Identity API и читает ваши курсы, работы и статус сдачи. Каждый пользователь использует свой Google-аккаунт и свой Client ID; задания хранятся только в браузере, на сервере данных нет.</div>
         </div>
 
         <div class="space-y-2">
@@ -1391,7 +1391,7 @@
           <ol class="list-decimal list-inside space-y-1 text-zinc-400 text-[11px] leading-relaxed">
             <li>В <a href="https://console.cloud.google.com/apis/library/classroom.googleapis.com" target="_blank" class="text-sky-300 underline">Библиотеке API</a> включите <b>Google Classroom API</b>.</li>
             <li>В разделе «Учетные данные» нажмите <b>+ Создать учетные данные → Идентификатор клиента OAuth</b>.</li>
-            <li>Тип приложения: <b>Веб-приложение</b>. В «Разрешенные источники JavaScript» добавьте:<br><code class="text-[color:rgb(var(--accent-soft))] font-mono select-all">http://127.0.0.1:4173</code> и <code class="text-[color:rgb(var(--accent-soft))] font-mono select-all">http://localhost:4173</code>.</li>
+            <li>Тип приложения: <b>Веб-приложение</b>. В «Разрешенные источники JavaScript» добавьте адрес открытой страницы:<br><code id="classroomOriginHint" class="text-[color:rgb(var(--accent-soft))] font-mono select-all">https://fulloran.github.io</code><br><span class="text-zinc-500">Для локального запуска также добавьте <code class="font-mono">http://127.0.0.1:4173</code> и <code class="font-mono">http://localhost:4173</code>.</span></li>
             <li>Скопируйте <b>Идентификатор клиента</b> и вставьте в поле выше.</li>
           </ol>
         </div>
@@ -5674,9 +5674,23 @@
       const btn = document.getElementById('btnStartGoogleOAuth');
       if (btn) btn.textContent = '⏳ Загрузка...';
       try {
-        const proxyFetch = (url) => fetch(apiUrl('/api/classroom/proxy?url=' + encodeURIComponent(url)), {
-          headers: { Authorization: 'Bearer ' + googleAccessToken }
-        });
+        // Прямой вызов Classroom API из браузера (работает на публичном сайте без сервера),
+        // при ошибке сети/CORS — fallback на локальный прокси, если сервер запущен.
+        const proxyFetch = async (url) => {
+          try {
+            const res = await fetch(url, { headers: { Authorization: 'Bearer ' + googleAccessToken } });
+            if (res.status === 401 || res.status === 403) {
+              const err = await res.json().catch(() => ({}));
+              throw new Error('Classroom API: ' + (err.error && err.error.message || res.status));
+            }
+            return res;
+          } catch (e) {
+            if (e && /Classroom API/.test(String(e.message))) throw e;
+            return fetch(apiUrl('/api/classroom/proxy?url=' + encodeURIComponent(url)), {
+              headers: { Authorization: 'Bearer ' + googleAccessToken }
+            });
+          }
+        };
 
         const coursesRes = await proxyFetch('https://classroom.googleapis.com/v1/courses?courseStates=ACTIVE&pageSize=20');
         const coursesData = await coursesRes.json();
@@ -5778,16 +5792,48 @@
       const btn = document.getElementById('btnDoTextImport');
       if (btn) { btn.textContent = '⏳ Аналізую...'; btn.disabled = true; }
       try {
-        const res = await fetch(apiUrl('/api/classroom/parse'), {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ text })
-        });
-        const data = await res.json();
-        if (!res.ok || !data.tasks || !data.tasks.length) {
-          throw new Error(data.error || 'Завдань не знайдено');
+        let tasks = [];
+        const key = localStorage.getItem(GEMINI_KEY_STORAGE) || '';
+        if (key) {
+          const prompt = [
+            'Розбери текст із Google Classroom і поверни строго JSON: {"tasks":[{"subject":"...","title":"...","deadline":"YYYY-MM-DD","priority":"urgent|high|normal","details":"..."}]}.',
+            'Визначай предмет, назву роботи та дату здачі (якщо дата відносна — «завтра», «у п’ятницю» — обчисли від поточної дати). Якщо дати немає, залиш deadline порожнім.',
+            `Сьогодні: ${new Date().toISOString().slice(0, 10)}.`,
+            `Текст:\n${text.slice(0, 6000)}`
+          ].join('\n');
+          let lastErr = 'Gemini не відповіла';
+          for (const model of GEMINI_DIRECT_MODELS) {
+            try {
+              const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+                body: JSON.stringify({
+                  contents: [{ role: 'user', parts: [{ text: prompt }] }],
+                  generationConfig: { temperature: 0.2, responseMimeType: 'application/json' }
+                })
+              });
+              const data = await res.json().catch(() => ({}));
+              if (!res.ok) { lastErr = (data.error && data.error.message) || `Ошибка Gemini (${res.status})`; break; }
+              const out = (data.candidates && data.candidates[0] && data.candidates[0].content
+                && data.candidates[0].content.parts || []).map(p => p.text || '').join('');
+              const parsed = JSON.parse(out);
+              if (Array.isArray(parsed.tasks) && parsed.tasks.length) { tasks = parsed.tasks; break; }
+              lastErr = 'Завдань не знайдено';
+            } catch (e) { lastErr = e.message; }
+          }
+          if (!tasks.length) throw new Error(lastErr);
+        } else {
+          const res = await fetch(apiUrl('/api/classroom/parse'), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ text })
+          }).catch(() => null);
+          if (!res) throw new Error('Вставь Gemini API ключ у настройках — він зберігається лише в цьому браузері');
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.tasks || !data.tasks.length) throw new Error(data.error || 'Завдань не знайдено');
+          tasks = data.tasks;
         }
-        const added = data.tasks.map(t => ({
+        const added = tasks.map(t => ({
           id: Date.now() + Math.random(),
           subject: t.subject || 'Загальне',
           title: t.title || 'Завдання',
@@ -5811,6 +5857,10 @@
     }
 
     // ==================== INIT ====================
+    (function initClassroomOriginHint() {
+      const el = document.getElementById('classroomOriginHint');
+      if (el && location.hostname.endsWith('github.io')) el.textContent = location.origin;
+    })();
     setSidebarPosition(localStorage.getItem('nexus_sidebar_pos_v1') || 'left');
     applySidebarWidth(sidebarWidth);
     initCanvasPaging();
