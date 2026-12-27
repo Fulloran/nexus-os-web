@@ -6,6 +6,14 @@
 
 Все данные (положение виджетов, тема, заметки, задачи, настройки) хранятся в `localStorage` браузера. Конфиг можно сохранить, скачать и импортировать в меню шестерёнки → «Конфиг вида».
 
+## Gemini AI на GitHub Pages
+
+Открой **Настройки** (шестерёнка) → **Gemini AI** → вставь свой ключ Gemini API и нажми «Сохранить ключ». Ключ хранится только в этом браузере (`localStorage`), в репозиторий не попадает. Простые команды работают и без ключа.
+
+## Google Classroom (OAuth)
+
+Для входа через Google добавь `https://fulloran.github.io` в **Authorized JavaScript origins** OAuth-клиента в Google Cloud Console.
+
 ## Локальный сервер (опционально)
 
-Статическая версия на GitHub Pages работает без запуска сервера. Для функций Gemini AI и синхронизации Classroom запустите локально `npm.cmd start` в проекте — страница на GitHub Pages автоматически подключится к `http://127.0.0.1:4173`. Адрес API можно переопределить через `localStorage.setItem('nexus_api_base_v1', 'https://...')`.
+Для синхронизации Classroom и серверного Gemini запусти `npm.cmd start` в проекте — страница на GitHub Pages автоматически подключится к `http://127.0.0.1:4173`. Адрес API можно переопределить через `localStorage.setItem('nexus_api_base_v1', 'https://...')`.
