@@ -330,6 +330,110 @@
       pointer-events: auto;
       transform: translateY(0) scale(1);
     }
+    #gearBackdrop {
+      position: fixed; inset: 0; z-index: 45;
+      background: rgba(0, 0, 0, .5);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      opacity: 0; visibility: hidden; pointer-events: none;
+      transition: opacity .2s ease, visibility .2s;
+    }
+    body.gear-open #gearBackdrop { opacity: 1; visibility: visible; pointer-events: auto; }
+
+    #gearTriggerBtn {
+      width: 44px; height: 44px; border-radius: 16px;
+      background: rgba(18, 18, 22, .75);
+      border: 1px solid rgba(var(--accent-soft), .35);
+      color: rgba(244, 244, 245, .9);
+      position: relative;
+    }
+    #gearTriggerBtn::before {
+      content: ''; position: absolute; inset: -4px; border-radius: 20px;
+      border: 1px solid rgba(var(--accent), .16); pointer-events: none;
+    }
+    .gear-badge {
+      position: absolute; top: 8px; right: 8px; width: 6px; height: 6px;
+      border-radius: 50%; background: rgb(var(--accent-soft));
+      box-shadow: 0 0 8px rgba(var(--accent-soft), .9);
+    }
+
+    #gearMenuPanel {
+      width: 336px; max-height: calc(100dvh - 76px);
+      display: flex; flex-direction: column; padding: 0; overflow: hidden;
+    }
+    .gear-panel-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 13px 14px 11px; flex-shrink: 0;
+      border-bottom: 1px solid rgba(255, 255, 255, .09);
+      background: linear-gradient(135deg, rgba(var(--accent), .12), transparent 65%);
+    }
+    .gear-head-icon {
+      width: 34px; height: 34px; border-radius: 12px; flex-shrink: 0;
+      background: rgba(var(--accent), .16); border: 1px solid rgba(var(--accent), .38);
+      color: rgb(var(--accent-soft)); display: flex; align-items: center; justify-content: center;
+      font-size: 15px;
+    }
+    .gear-icon-btn {
+      width: 30px; height: 30px; border-radius: 10px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      color: #a1a1aa; background: rgba(39, 39, 42, .65);
+      border: 1px solid rgba(63, 63, 70, .85);
+      font-size: 12px; transition: color .15s ease, background .15s ease, border-color .15s ease;
+    }
+    .gear-icon-btn:hover { color: #f4f4f5; background: rgba(63, 63, 70, .85); }
+    .gear-scroll {
+      overflow-y: auto; overscroll-behavior: contain;
+      padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 13px;
+      scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.14) transparent;
+    }
+    .gear-section { display: flex; flex-direction: column; gap: 8px; }
+    .gear-section + .gear-section { padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, .07); }
+    .gear-section-title {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+      color: #a1a1aa;
+    }
+    .gear-section-title i { color: rgb(var(--accent-soft)); font-size: 13px; }
+    .gear-status-pill {
+      font: 500 9px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+      padding: 2px 7px; border-radius: 99px; text-transform: none; letter-spacing: 0;
+      background: rgba(39, 39, 42, .85); border: 1px solid rgba(63, 63, 70, .85); color: #a1a1aa;
+    }
+    .gear-status-pill.is-on {
+      color: rgb(var(--accent-soft)); background: rgba(var(--accent), .15);
+      border-color: rgba(var(--accent), .45);
+    }
+    .gear-btn, .gear-action-primary, .gear-mini-btn, .gear-input {
+      border-radius: 10px; font-size: 11px; font-weight: 500;
+      transition: background .15s ease, border-color .15s ease, color .15s ease;
+    }
+    .gear-btn {
+      padding: 8px 10px; text-align: center;
+      background: rgba(39, 39, 42, .65); border: 1px solid rgba(63, 63, 70, .85); color: #d4d4d8;
+    }
+    .gear-btn:hover { background: rgba(63, 63, 70, .85); color: #fff; }
+    .gear-btn-accent {
+      background: rgba(var(--accent), .16); border-color: rgba(var(--accent), .4); color: rgb(var(--accent-soft));
+    }
+    .gear-btn-accent:hover { background: rgba(var(--accent), .26); color: rgb(var(--accent-soft)); }
+    .gear-btn-sky { background: rgba(56, 189, 248, .13); border-color: rgba(56, 189, 248, .32); color: #7dd3fc; }
+    .gear-btn-sky:hover { background: rgba(56, 189, 248, .22); }
+    .gear-input {
+      padding: 8px 10px; background: rgba(9, 9, 12, .85);
+      border: 1px solid rgba(63, 63, 70, .9); color: #f4f4f5; outline: none;
+    }
+    .gear-input:focus { border-color: rgba(var(--accent-soft), .6); }
+    .gear-input::placeholder { color: #71717a; }
+    .gear-action-primary {
+      padding: 8px 10px; background: rgba(var(--accent), .18);
+      border: 1px solid rgba(var(--accent), .45); color: rgb(var(--accent-soft)); font-weight: 600;
+    }
+    .gear-action-primary:hover { background: rgba(var(--accent), .28); }
+    .gear-mini-btn {
+      min-width: 34px; padding: 8px; background: rgba(39, 39, 42, .65);
+      border: 1px solid rgba(63, 63, 70, .85); color: #a1a1aa;
+    }
+    .gear-mini-btn:hover { color: #fff; background: rgba(63, 63, 70, .85); }
 
     /* Translucent Adaptive Glass Notifications */
     #toastContainer {
@@ -688,6 +792,76 @@
     body.sidebar-top #sidebarClockCard { padding: 6px 10px; }
     body.sidebar-top #gearDockWrapper { top: 8px; }
     body.sidebar-top main { height: auto; flex: 1 1 auto; min-height: 0; }
+
+    /* ============ MOBILE ADAPTATION (<= 768px) ============ */
+    @media (max-width: 768px) {
+      html, body { height: 100dvh; overflow: hidden; }
+      * { -webkit-tap-highlight-color: transparent; }
+      button, input, select, textarea { touch-action: manipulation; }
+
+      #appBody { flex-direction: column !important; }
+      #mainSidebar {
+        width: 100% !important; height: auto !important; min-height: 54px;
+        flex-direction: row !important; align-items: center; gap: 8px;
+        padding: 6px 62px 6px 10px !important;
+        border-right: 0 !important; border-left: 0 !important;
+        border-bottom: 1px solid rgba(39, 39, 42, .9) !important;
+        overflow: hidden;
+      }
+      #mainSidebar::after { display: none !important; }
+      #mainSidebar > div:first-child {
+        display: flex; flex-direction: row; align-items: center; gap: 8px;
+        min-width: 0; flex: 1; overflow: hidden;
+      }
+      #mainSidebar > div:last-child { display: none !important; }
+      #mainSidebar .brand-header { margin: 0 !important; padding: 0 !important; }
+      #mainSidebar .brand-compact { display: flex !important; }
+      #mainSidebar .brand-full { display: none !important; }
+      #sidebarNav {
+        display: flex !important; flex-direction: row !important; gap: 4px !important;
+        overflow-x: auto; scrollbar-width: none; flex: 1; min-width: 0;
+      }
+      #sidebarNav::-webkit-scrollbar { display: none; }
+      #sidebarNav .nav-btn {
+        width: auto !important; flex-shrink: 0; padding: 7px 9px !important;
+        gap: 6px !important; justify-content: flex-start !important;
+      }
+      #sidebarNav .nav-label { display: inline !important; font-size: 11px; }
+      #sidebarNav .nav-shortcut { display: none !important; }
+      #sidebarResizer { display: none !important; }
+
+      main { padding: 12px !important; height: auto !important; flex: 1 1 auto !important; min-height: 0; }
+      main > header { padding-right: 56px !important; padding-left: 0 !important; margin-bottom: 12px !important; }
+      #pageTitle { font-size: 17px !important; }
+      #pageSubtitle { display: none; }
+      #editBanner { flex-wrap: wrap; }
+      #mainScroll { overflow-y: auto !important; overflow-x: hidden !important; }
+      #freeCanvas {
+        min-width: 0 !important; width: 100% !important; height: auto !important;
+        display: flex; flex-direction: column; gap: 12px; padding-bottom: 16px;
+      }
+      .free-widget {
+        position: relative !important; left: auto !important; top: auto !important;
+        width: 100% !important; height: auto !important; min-height: 120px;
+      }
+      .drag-bar, .resize-handle { display: none !important; }
+      #canvasDots { display: none !important; }
+      .tab-content:not(#tab-canvas-view) { grid-template-columns: 1fr !important; }
+
+      #gearDockWrapper, body.sidebar-right #gearDockWrapper, body.sidebar-top #gearDockWrapper {
+        top: 6px !important; right: 10px !important; left: auto !important;
+        transform: none !important; animation: none !important;
+      }
+      #gearMenuPanel, body.sidebar-right #gearMenuPanel {
+        position: fixed; top: 58px; left: 10px; right: 10px; width: auto !important;
+        max-height: calc(100dvh - 70px); transform-origin: top right;
+      }
+      .fixed.inset-0 > .bento-card {
+        max-width: calc(100vw - 16px) !important; margin: 8px !important;
+        padding: 14px !important; max-height: 92dvh !important; min-height: 0 !important;
+      }
+      #toastContainer { left: 12px; right: 12px; bottom: 12px; max-width: none; }
+    }
   </style>
 </head>
 <body class="h-screen w-screen flex text-sm antialiased" id="appBody">
@@ -758,90 +932,109 @@
   <!-- DRAGGABLE SIDEBAR WIDTH RESIZER -->
   <div id="sidebarResizer" title="Потяни влево/вправо для свободной настройки ширины"></div>
 
-  <!-- ==================== TOP-RIGHT TRANSLUCENT GEAR (FIXED HOVER + CLICK TOGGLE) ==================== -->
+  <!-- ==================== SETTINGS DOCK (GEAR) ==================== -->
+  <div id="gearBackdrop"></div>
   <div id="gearDockWrapper">
-    <button id="gearTriggerBtn" title="Настройки, музыка, AI и холст">
+    <button id="gearTriggerBtn" onclick="toggleGearClick(event)" aria-label="Настройки" aria-expanded="false" title="Настройки NEXUS">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
         <circle cx="12" cy="12" r="3"/>
         <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
       </svg>
+      <span class="gear-badge" title="Настройки"></span>
     </button>
 
-    <div id="gearMenuPanel" class="space-y-3">
-      <div class="flex items-center justify-between pb-2 border-b border-zinc-800/80">
-        <span class="text-[11px] font-mono uppercase tracking-wider text-zinc-400">NEXUS • Control</span>
-        <div class="flex items-center gap-1">
-          <button onclick="toggleDndMode()" id="dndModeBtn" class="px-1.5 py-1 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800/80 transition text-[10px] font-mono" title="Режим без уведомлений">🔔 Авто</button>
-          <button onclick="togglePinDock()" id="pinDockBtn" class="p-1.5 rounded-lg text-zinc-500 hover:text-zinc-200 hover:bg-zinc-800/80 transition text-xs" title="Закрепить меню">📌</button>
-          <button onclick="toggleFullScreen()" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800/80 transition" title="Во весь экран">
+    <div id="gearMenuPanel" role="dialog" aria-label="Настройки NEXUS">
+      <div class="gear-panel-head">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="gear-head-icon"><i class="fi fi-rr-settings-sliders"></i></span>
+          <div class="min-w-0">
+            <div class="text-sm font-bold text-white leading-tight">Настройки</div>
+            <div class="text-[10px] font-mono text-zinc-500 truncate">NEXUS OS • управление</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1 shrink-0">
+          <button onclick="toggleDndMode()" id="dndModeBtn" class="gear-icon-btn" title="Режим без уведомлений">🔔</button>
+          <button onclick="togglePinDock()" id="pinDockBtn" class="gear-icon-btn" title="Закрепить меню">📌</button>
+          <button onclick="toggleFullScreen()" class="gear-icon-btn" title="Во весь экран">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
           </button>
         </div>
       </div>
 
-      <!-- Theme switcher (slider) -->
-      <div class="flex items-center justify-between p-2.5 rounded-xl bg-zinc-900/75 border border-zinc-800/80">
-        <div class="flex items-center gap-2 overflow-hidden">
-          <span class="text-sm">🎨</span>
-          <div class="overflow-hidden">
-            <div class="text-xs font-semibold text-zinc-100 truncate">Скин интерфейса</div>
-            <div class="text-[10px] text-zinc-500 truncate" id="themeLabel">Изумруд</div>
+      <div class="gear-scroll">
+        <div class="gear-section">
+          <div class="gear-section-title"><i class="fi fi-rr-palette"></i><span>Оформление</span></div>
+          <div class="flex items-center justify-between p-2.5 rounded-xl bg-zinc-900/75 border border-zinc-800/80">
+            <div class="flex items-center gap-2 overflow-hidden">
+              <span class="text-sm">🎨</span>
+              <div class="overflow-hidden">
+                <div class="text-xs font-semibold text-zinc-100 truncate">Скин интерфейса</div>
+                <div class="text-[10px] text-zinc-500 truncate" id="themeLabel">Изумруд</div>
+              </div>
+            </div>
+            <button type="button" role="switch" aria-checked="false" onclick="toggleTheme()" id="themeSlider" class="theme-slider shrink-0">
+              <span class="theme-slider-knob"></span>
+            </button>
           </div>
         </div>
-        <button type="button" role="switch" aria-checked="false" onclick="toggleTheme()" id="themeSlider" class="theme-slider shrink-0">
-          <span class="theme-slider-knob"></span>
-        </button>
-      </div>
 
-      <!-- Sidebar position -->
-      <div class="p-2.5 rounded-xl bg-zinc-900/75 border border-zinc-800/80 space-y-2">
-        <div class="text-xs font-semibold text-zinc-100 flex items-center gap-1.5"><span><i class="fi fi-rr-layout-fluid"></i></span><span>Положение сайдбара</span></div>
-        <div class="grid grid-cols-3 gap-1.5" id="sidebarPosButtons">
-          <button type="button" data-pos="left" onclick="setSidebarPosition('left')" class="sb-pos-btn px-2 py-1.5 rounded-lg text-[11px] font-medium transition">⇤ Слева</button>
-          <button type="button" data-pos="top" onclick="setSidebarPosition('top')" class="sb-pos-btn px-2 py-1.5 rounded-lg text-[11px] font-medium transition">⇡ Сверху</button>
-          <button type="button" data-pos="right" onclick="setSidebarPosition('right')" class="sb-pos-btn px-2 py-1.5 rounded-lg text-[11px] font-medium transition">Справа ⇥</button>
+        <div class="gear-section">
+          <div class="gear-section-title flex items-center justify-between">
+            <span class="flex items-center gap-1.5"><i class="fi fi-rr-sparkles"></i><span>Gemini AI</span></span>
+            <span id="geminiPanelStatus" class="gear-status-pill">проверка…</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-zinc-900/75 border border-zinc-800/80 space-y-2">
+            <div class="text-[10px] text-zinc-400 leading-snug">Ключ хранится только в этом браузере и не попадает в GitHub. Без ключа работают локальные команды.</div>
+            <div class="flex gap-1.5">
+              <input id="geminiKeyInput" type="password" autocomplete="off" spellcheck="false" placeholder="Вставь Gemini API ключ" class="gear-input flex-1 min-w-0" />
+              <button type="button" onclick="toggleGeminiKeyVisible()" id="geminiKeyToggle" class="gear-mini-btn" title="Показать ключ">👁</button>
+            </div>
+            <div class="flex gap-1.5">
+              <button type="button" onclick="saveGeminiKey()" class="gear-action-primary flex-1">✓ Сохранить ключ</button>
+              <button type="button" onclick="clearGeminiKey()" class="gear-mini-btn" title="Удалить ключ">✕</button>
+            </div>
+          </div>
         </div>
 
-      </div>
-
-      <!-- View config save / restore -->
-      <div class="p-2.5 rounded-xl bg-zinc-900/75 border border-zinc-800/80 space-y-2">
-        <div class="flex items-center justify-between">
-          <div class="text-xs font-semibold text-zinc-100 flex items-center gap-1.5"><span><i class="fi fi-rr-save"></i></span><span>Конфиг вида</span></div>
-          <span id="configSavedAt" class="text-[9px] font-mono text-zinc-500">не сохранён</span>
-        </div>
-        <div class="grid grid-cols-2 gap-1.5">
-          <button onclick="saveViewConfig()" class="px-2 py-1.5 rounded-lg bg-[color:rgb(var(--accent))]/15 hover:bg-[color:rgb(var(--accent))]/25 border border-[color:rgb(var(--accent))]/30 text-[11px] text-[color:rgb(var(--accent-soft))] font-medium transition">💾 Сохранить</button>
-          <button onclick="restoreViewConfig()" class="px-2 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700/80 text-[11px] text-zinc-300 transition">↺ Восстановить</button>
-          <button onclick="exportViewConfig()" class="px-2 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-[11px] text-zinc-300 transition">↓ Скачать</button>
-          <button onclick="document.getElementById('configImportFile').click()" class="px-2 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-[11px] text-zinc-300 transition">↑ Импорт</button>
-        </div>
-        <input id="configImportFile" type="file" accept=".json,application/json" class="hidden" onchange="importViewConfig(event)" />
-      </div>
-
-      <!-- Workspace & Canvas Controls (Works on ANY tab including custom blank tabs!) -->
-      <div class="space-y-1.5">
-        <div class="text-[10px] font-mono uppercase tracking-wider text-zinc-500 px-1">Текущая страница и холст</div>
-        <div class="grid grid-cols-2 gap-1.5">
-          <button onclick="toggleEditLayout()" id="editLayoutBtn" class="px-3 py-2 rounded-xl bg-zinc-900/90 hover:bg-zinc-800 border border-zinc-800 hover:border-[color:rgb(var(--accent))]/40 text-xs font-medium text-zinc-200 flex items-center justify-center gap-1.5 transition">
-            <span><i class="fi fi-rr-pencil"></i></span>
-            <span id="editLayoutText">Настроить</span>
-          </button>
-          <button onclick="openAddWidgetModal()" class="px-3 py-2 rounded-xl bg-[color:rgb(var(--accent))]/15 hover:bg-[color:rgb(var(--accent))]/25 border border-[color:rgb(var(--accent))]/30 text-xs font-medium text-[color:rgb(var(--accent-soft))] flex items-center justify-center gap-1.5 transition">
-            <span><i class="fi fi-rr-plus"></i></span>
-            <span>Виджет</span>
-          </button>
+        <div class="gear-section">
+          <div class="gear-section-title"><i class="fi fi-rr-layout-fluid"></i><span>Положение сайдбара</span></div>
+          <div class="grid grid-cols-3 gap-1.5" id="sidebarPosButtons">
+            <button type="button" data-pos="left" onclick="setSidebarPosition('left')" class="sb-pos-btn px-2 py-2 rounded-lg text-[11px] font-medium transition">⇤ Слева</button>
+            <button type="button" data-pos="top" onclick="setSidebarPosition('top')" class="sb-pos-btn px-2 py-2 rounded-lg text-[11px] font-medium transition">⇡ Сверху</button>
+            <button type="button" data-pos="right" onclick="setSidebarPosition('right')" class="sb-pos-btn px-2 py-2 rounded-lg text-[11px] font-medium transition">Справа ⇥</button>
+          </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-1.5">
-          <button onclick="openSidebarCustomizer()" class="px-3 py-2 rounded-xl bg-zinc-900/90 hover:bg-zinc-800 border border-zinc-800 text-xs text-zinc-300 flex items-center justify-center gap-1.5 transition">
-            <span>⚙️</span>
-            <span>Сайдбар</span>
-          </button>
-          <button onclick="openAiAssistant()" class="px-3 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-xs text-sky-300 flex items-center justify-center gap-1.5 transition">
-            <span>✨</span>
-            <span>AI Помощник</span>
-          </button>
+        <div class="gear-section">
+          <div class="gear-section-title flex items-center justify-between">
+            <span class="flex items-center gap-1.5"><i class="fi fi-rr-save"></i><span>Конфиг вида</span></span>
+            <span id="configSavedAt" class="text-[9px] font-mono text-zinc-500">не сохранён</span>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button onclick="saveViewConfig()" class="gear-btn gear-btn-accent">💾 Сохранить</button>
+            <button onclick="restoreViewConfig()" class="gear-btn">↺ Восстановить</button>
+            <button onclick="exportViewConfig()" class="gear-btn">↓ Скачать</button>
+            <button onclick="document.getElementById('configImportFile').click()" class="gear-btn">↑ Импорт</button>
+          </div>
+          <input id="configImportFile" type="file" accept=".json,application/json" class="hidden" onchange="importViewConfig(event)" />
+        </div>
+
+        <div class="gear-section">
+          <div class="gear-section-title"><i class="fi fi-rr-screen"></i><span>Страница и холст</span></div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button onclick="toggleEditLayout()" id="editLayoutBtn" class="gear-btn flex items-center justify-center gap-1.5">
+              <i class="fi fi-rr-pencil"></i><span id="editLayoutText">Настроить</span>
+            </button>
+            <button onclick="openAddWidgetModal()" class="gear-btn gear-btn-accent flex items-center justify-center gap-1.5">
+              <i class="fi fi-rr-plus"></i><span>Виджет</span>
+            </button>
+            <button onclick="openSidebarCustomizer()" class="gear-btn flex items-center justify-center gap-1.5">
+              <span>⚙️</span><span>Сайдбар</span>
+            </button>
+            <button onclick="openAiAssistant()" class="gear-btn gear-btn-sky flex items-center justify-center gap-1.5">
+              <i class="fi fi-rr-sparkles"></i><span>AI Помощник</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -1889,50 +2082,67 @@
 
     function updateRadioUI() { /* audio disabled */ }
 
-    // ==================== FIXED & SMOOTH GEAR DOCK (HOVER + CLICK + OUTSIDE CLOSE) ====================
+    // ==================== SETTINGS DOCK (HOVER ON DESKTOP, TAP ON MOBILE) ====================
     const gearDock = document.getElementById('gearDockWrapper');
+    const gearBackdrop = document.getElementById('gearBackdrop');
     let gearCloseTimeout = null;
     let isDockPinned = false;
+    let gearClickOpened = false;
 
     const gearTrigger = document.getElementById('gearTriggerBtn');
     const gearPanel = document.getElementById('gearMenuPanel');
+    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-    gearTrigger.addEventListener('pointerenter', () => {
-      if (isEditMode) return;
+    function syncGearOpen() {
+      const open = gearDock.classList.contains('is-open') || gearDock.classList.contains('is-pinned');
+      document.body.classList.toggle('gear-open', open);
+      gearTrigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    function setGearOpen(open) {
       clearTimeout(gearCloseTimeout);
-      gearDock.classList.add('is-open');
-    });
+      gearDock.classList.toggle('is-open', open);
+      syncGearOpen();
+    }
+    function scheduleGearClose() {
+      if (isDockPinned || gearClickOpened || !canHover) return;
+      clearTimeout(gearCloseTimeout);
+      gearCloseTimeout = setTimeout(() => setGearOpen(false), 180);
+    }
 
-    gearTrigger.addEventListener('pointerleave', () => {
-      if (isDockPinned) return;
-      clearTimeout(gearCloseTimeout);
-      gearCloseTimeout = setTimeout(() => {
-        gearDock.classList.remove('is-open');
-      }, 180);
-    });
-
-    gearPanel.addEventListener('pointerenter', () => {
-      clearTimeout(gearCloseTimeout);
-    });
-
-    gearPanel.addEventListener('pointerleave', () => {
-      if (isDockPinned) return;
-      clearTimeout(gearCloseTimeout);
-      gearCloseTimeout = setTimeout(() => {
-        gearDock.classList.remove('is-open');
-      }, 180);
-    });
+    if (canHover) {
+      gearTrigger.addEventListener('pointerenter', () => {
+        if (isEditMode) return;
+        setGearOpen(true);
+      });
+      gearTrigger.addEventListener('pointerleave', scheduleGearClose);
+      gearPanel.addEventListener('pointerenter', () => clearTimeout(gearCloseTimeout));
+      gearPanel.addEventListener('pointerleave', scheduleGearClose);
+    }
 
     function toggleGearClick(e) {
       e.stopPropagation();
       if (isEditMode) return;
       clearTimeout(gearCloseTimeout);
-      gearDock.classList.add('is-open');
+      const willOpen = !(gearDock.classList.contains('is-open') || gearDock.classList.contains('is-pinned'));
+      if (isDockPinned && !willOpen) togglePinDock();
+      gearClickOpened = willOpen;
+      setGearOpen(willOpen);
     }
 
+    gearBackdrop.addEventListener('click', () => {
+      gearClickOpened = false;
+      setGearOpen(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && gearDock.classList.contains('is-open')) {
+        gearClickOpened = false;
+        setGearOpen(false);
+      }
+    });
     document.addEventListener('pointerdown', (e) => {
       if (!isDockPinned && !gearDock.contains(e.target)) {
-        gearDock.classList.remove('is-open');
+        gearClickOpened = false;
+        setGearOpen(false);
       }
     });
 
@@ -1946,6 +2156,7 @@
         gearDock.classList.remove('is-pinned');
         pinBtn.classList.remove('text-[color:rgb(var(--accent-soft))]');
       }
+      syncGearOpen();
     }
 
     // ==================== FREE SIDEBAR RESIZE + DRAG-AND-DROP NAVIGATION ====================
@@ -3442,40 +3653,125 @@
     let geminiStatusPromise = null;
     let geminiConversation = [];
     let aiRequestInFlight = false;
+    const GEMINI_KEY_STORAGE = 'nexus_gemini_key_v1';
+    const GEMINI_DIRECT_MODELS = ['gemini-3.5-flash-lite', 'gemini-flash-lite-latest', 'gemini-flash-latest'];
+
+    function setGeminiStatusUi(active, text) {
+      geminiConfigured = active;
+      const label = document.getElementById('aiConnectionStatus');
+      if (label) {
+        label.textContent = text;
+        label.className = `text-[11px] ${active ? 'text-[color:rgb(var(--accent-soft))]' : 'text-amber-400'}`;
+      }
+      const pill = document.getElementById('geminiPanelStatus');
+      if (pill) {
+        pill.textContent = active ? 'подключено' : 'не подключено';
+        pill.classList.toggle('is-on', active);
+      }
+    }
+
+    function toggleGeminiKeyVisible() {
+      const input = document.getElementById('geminiKeyInput');
+      const btn = document.getElementById('geminiKeyToggle');
+      if (!input) return;
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      if (btn) btn.textContent = show ? '🙈' : '👁';
+    }
+    function saveGeminiKey() {
+      const input = document.getElementById('geminiKeyInput');
+      const key = input ? input.value.trim() : '';
+      if (!key) { showGlassToast('Вставь ключ Gemini API'); return; }
+      localStorage.setItem(GEMINI_KEY_STORAGE, key);
+      geminiStatusPromise = null;
+      setGeminiStatusUi(true, `Gemini • ${GEMINI_DIRECT_MODELS[0]} • ключ в браузере; простые команды — локально`);
+      showGlassToast('Ключ Gemini сохранён в браузере');
+      checkGeminiStatus();
+    }
+    function clearGeminiKey() {
+      localStorage.removeItem(GEMINI_KEY_STORAGE);
+      const input = document.getElementById('geminiKeyInput');
+      if (input) input.value = '';
+      geminiStatusPromise = null;
+      setGeminiStatusUi(false, 'Локальные команды доступны • вставь ключ Gemini в настройках');
+      showGlassToast('Ключ Gemini удалён');
+    }
+    (function initGeminiKeyInput() {
+      const input = document.getElementById('geminiKeyInput');
+      if (input) input.value = localStorage.getItem(GEMINI_KEY_STORAGE) || '';
+    })();
+
+    async function callGeminiDirect(payload) {
+      const key = localStorage.getItem(GEMINI_KEY_STORAGE) || '';
+      if (!key) throw new Error('Ключ Gemini не задан в настройках');
+      const systemInstruction = [
+        'Ты — Gemini, интеллектуальный ассистент персональной среды NEXUS для студента группы 46 ІС.',
+        'Отвечай по-русски кратко, дружелюбно и точно. Верни строго JSON вида {"reply":"текст ответа","actions":[...]}.',
+        'Доступные действия: navigate (pageId), create_page (name), add_widget (name), add_task (text), add_study_task (text, subject, deadline, priority), add_city (name), start_study_timer, edit_layout, reset_layout, open_widget_gallery, search_web (query).',
+        'Выполни не больше трёх действий; если действий нет, верни пустой массив actions.',
+        'Не заявляй, что действие сохранено — интерфейс выполнит его после проверки.',
+        `Текущее состояние сайта и учёбы: ${JSON.stringify(payload.context || {})}`
+      ].join('\n');
+      const contents = [
+        ...(payload.history || []).filter(t => t && t.text).map(t => ({ role: t.role === 'model' ? 'model' : 'user', parts: [{ text: String(t.text).slice(0, 1000) }] })),
+        { role: 'user', parts: [{ text: String(payload.message || '').slice(0, 1200) }] }
+      ];
+      let lastError = 'Gemini не ответила';
+      for (const model of GEMINI_DIRECT_MODELS) {
+        try {
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: systemInstruction }] },
+              contents,
+              generationConfig: { temperature: 0.5, responseMimeType: 'application/json' }
+            })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            lastError = (data && data.error && data.error.message) || `Ошибка Gemini (${res.status})`;
+            if (res.status === 400 || res.status === 403) break;
+            continue;
+          }
+          const text = (data.candidates && data.candidates[0] && data.candidates[0].content
+            && data.candidates[0].content.parts || []).map(p => p.text || '').join('');
+          const parsed = JSON.parse(text);
+          if (!parsed.reply || typeof parsed.reply !== 'string') throw new Error('Пустой ответ Gemini');
+          return { reply: parsed.reply.slice(0, 2500), actions: Array.isArray(parsed.actions) ? parsed.actions : [], model };
+        } catch (e) { lastError = e.message; }
+      }
+      throw new Error(lastError);
+    }
 
     function checkGeminiStatus() {
       if (!geminiStatusPromise) {
-        geminiStatusPromise = fetch(apiUrl('/api/status'))
-          .then(response => {
-            if (!response.ok) throw new Error('Сервер помощника недоступен');
-            return response.json();
-          })
+        geminiStatusPromise = Promise.race([
+          fetch(apiUrl('/api/status')).then(r => r.ok ? r.json() : Promise.reject(new Error('unavailable'))),
+          new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 1800))
+        ])
           .then(status => {
-            geminiConfigured = Boolean(status.configured);
             if (status.googleClientId && !googleClientId) {
               googleClientId = status.googleClientId;
               localStorage.setItem('nexus_google_client_id', googleClientId);
             }
-            if (googleClientId && typeof initGoogleOAuthClient === 'function') {
-              initGoogleOAuthClient();
+            if (googleClientId && typeof initGoogleOAuthClient === 'function') initGoogleOAuthClient();
+            if (status.configured) {
+              setGeminiStatusUi(true, `Gemini • ${status.model} • подключено через сервер; простые команды — локально`);
+              return true;
             }
-            const label = document.getElementById('aiConnectionStatus');
-            if (label) {
-              label.textContent = geminiConfigured
-                  ? `Gemini • ${status.model} • подключено; простые команды — локально`
-                  : 'Локальные команды доступны • Gemini не настроен';
-              label.className = `text-[11px] ${geminiConfigured ? 'text-[color:rgb(var(--accent-soft))]' : 'text-amber-400'}`;
-            }
-            return geminiConfigured;
+            const key = localStorage.getItem(GEMINI_KEY_STORAGE) || '';
+            setGeminiStatusUi(Boolean(key), key
+              ? `Gemini • ключ в браузере; сервер Gemini не настроен`
+              : 'Локальные команды доступны • вставь ключ Gemini в настройках');
+            return Boolean(key);
           })
           .catch(() => {
-            geminiConfigured = false;
-            const label = document.getElementById('aiConnectionStatus');
-            if (label) {
-              label.textContent = 'Локальные команды доступны • сервер Gemini недоступен';
-              label.className = 'text-[11px] text-amber-400';
-            }
-            return false;
+            const key = localStorage.getItem(GEMINI_KEY_STORAGE) || '';
+            setGeminiStatusUi(Boolean(key), key
+              ? `Gemini • ${GEMINI_DIRECT_MODELS[0]} • ключ в браузере; простые команды — локально`
+              : 'Локальные команды доступны • вставь ключ Gemini в настройках');
+            return Boolean(key);
           });
       }
       return geminiStatusPromise;
@@ -3611,31 +3907,40 @@
 
         geminiAttempted = true;
         if (status) status.textContent = 'Gemini обрабатывает запрос…';
+        const payload = {
+          message: prompt,
+          history: geminiConversation.slice(-8),
+          context: {
+            today: new Date().toISOString().slice(0, 10),
+            currentPage: activeTab,
+            pages: sidebarItems.map(item => ({ id: item.id, label: item.label })),
+            widgets: builtinCatalog.map(item => ({ id: item.id, title: item.title })),
+            studyTasks: classroomTasks.map(task => ({
+              id: String(task.id),
+              subject: task.subject,
+              title: task.title,
+              deadline: task.deadline,
+              priority: task.priority,
+              done: task.done
+            })),
+            urgentTasks: classroomTasks.filter(t => !t.done && getDeadlineStatus(t.deadline).isUrgent).map(t => t.title)
+          }
+        };
+        const hasBrowserKey = Boolean(localStorage.getItem(GEMINI_KEY_STORAGE));
+        let result;
         const response = await fetch(apiUrl('/api/chat'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            message: prompt,
-            history: geminiConversation.slice(-8),
-            context: {
-              today: new Date().toISOString().slice(0, 10),
-              currentPage: activeTab,
-              pages: sidebarItems.map(item => ({ id: item.id, label: item.label })),
-              widgets: builtinCatalog.map(item => ({ id: item.id, title: item.title })),
-              studyTasks: classroomTasks.map(task => ({
-                id: String(task.id),
-                subject: task.subject,
-                title: task.title,
-                deadline: task.deadline,
-                priority: task.priority,
-                done: task.done
-              })),
-              urgentTasks: classroomTasks.filter(t => !t.done && getDeadlineStatus(t.deadline).isUrgent).map(t => t.title)
-            }
-          })
-        });
-        const result = await response.json();
-        if (!response.ok) throw new Error(result.error || `Ошибка сервера (${response.status})`);
+          body: JSON.stringify(payload)
+        }).catch(() => null);
+        if (response && response.ok) {
+          result = await response.json();
+        } else if (hasBrowserKey) {
+          result = await callGeminiDirect(payload);
+        } else {
+          const err = response ? await response.json().catch(() => ({})) : {};
+          throw new Error(err.error || 'Сервер Gemini недоступен и ключ не задан в настройках');
+        }
 
         for (const action of result.actions) await executeGeminiAction(action);
         appendAiText('ai', result.reply);
@@ -5350,8 +5655,8 @@
     async function handleGoogleOAuthCallback(tokenResponse) {
       if (tokenResponse.error) {
         if (tokenResponse.error === 'origin_mismatch') {
-          updateGoogleAuthStatus('Добавь https://fulloran.github.io в Authorized JavaScript origins', 'text-rose-400');
-          showGlassToast('Google: origin_mismatch — разреши origin https://fulloran.github.io в Google Cloud Console');
+          updateGoogleAuthStatus(`Добавь ${location.origin} в Authorized JavaScript origins`, 'text-rose-400');
+          showGlassToast(`Google: origin_mismatch — разреши ${location.origin} в Google Cloud Console`);
         } else {
           updateGoogleAuthStatus('Ошибка: ' + tokenResponse.error, 'text-rose-400');
           showGlassToast('Ошибка авторизации: ' + tokenResponse.error);
