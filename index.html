@@ -1371,15 +1371,16 @@
       <div id="crSyncPaneOauth" class="space-y-4">
         <div class="p-3.5 rounded-xl bg-[color:rgb(var(--accent))]/10 border border-[color:rgb(var(--accent))]/20 text-xs text-[color:rgb(var(--accent-soft))]">
           <div class="font-semibold text-white mb-1">🔗 Как работает авто-синхронизация:</div>
-          <div>Сайт подключается к вашему аккаунту Google через официальный Google Identity API и читает ваши курсы, работы и статус сдачи. Каждый пользователь использует свой Google-аккаунт и свой Client ID; задания хранятся только в браузере, на сервере данных нет.</div>
+          <div>Сайт подключается к вашему аккаунту Google через официальный Google Identity API и читает только ваши курсы, работы и статус сдачи. Используется общий Client ID сайта, но вход у каждого свой; задания хранятся только в браузере. <a href="./privacy.html" target="_blank" rel="noopener" class="underline">Политика конфиденциальности ↗</a></div>
         </div>
 
         <div class="space-y-2">
-          <label class="block text-xs font-semibold text-zinc-200">Google OAuth Client ID</label>
+          <label class="block text-xs font-semibold text-zinc-200">Google OAuth Client ID <span class="font-normal text-zinc-500">(можно оставить общий)</span></label>
           <div class="flex gap-2">
-            <input id="googleClientIdInput" type="text" placeholder="например: 123456789-abc.apps.googleusercontent.com" class="flex-1 bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[color:rgb(var(--accent))] font-mono" />
+            <input id="googleClientIdInput" type="text" placeholder="общий Client ID сайта" class="flex-1 bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[color:rgb(var(--accent))] font-mono" />
             <button onclick="saveGoogleClientIdAction()" class="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-zinc-200 transition">Сохранить</button>
           </div>
+          <div class="text-[10px] text-zinc-500">Если вход с общим Client ID недоступен для твоего аккаунта, создай свой за 1 минуту по инструкции ниже и вставь сюда.</div>
         </div>
 
         <!-- Step-by-step setup guide collapsible -->
@@ -1392,7 +1393,7 @@
             <li>В <a href="https://console.cloud.google.com/apis/library/classroom.googleapis.com" target="_blank" class="text-sky-300 underline">Библиотеке API</a> включите <b>Google Classroom API</b>.</li>
             <li>В разделе «Учетные данные» нажмите <b>+ Создать учетные данные → Идентификатор клиента OAuth</b>.</li>
             <li>Тип приложения: <b>Веб-приложение</b>. В «Разрешенные источники JavaScript» добавьте адрес открытой страницы:<br><code id="classroomOriginHint" class="text-[color:rgb(var(--accent-soft))] font-mono select-all">https://fulloran.github.io</code><br><span class="text-zinc-500">Для локального запуска также добавьте <code class="font-mono">http://127.0.0.1:4173</code> и <code class="font-mono">http://localhost:4173</code>.</span></li>
-            <li>Скопируйте <b>Идентификатор клиента</b> и вставьте в поле выше.</li>
+            <li>Скопируйте <b>Идентификатор клиента</b> и вставьте в поле выше. Если приложение в режиме «Тестирование», добавьте свой аккаунт в <b>Test users</b> или опубликуйте экран согласия в <b>Production</b>.</li>
           </ol>
         </div>
 
@@ -3641,6 +3642,9 @@
       box.scrollTop = box.scrollHeight;
     }
 
+    // Публичный OAuth-клиент сайта (Client ID не является секретом; каждый входит под своим Google-аккаунтом)
+    const PUBLIC_GOOGLE_CLIENT_ID = '516949234452-5oesvbc9894k6svsiro0n6kblkvl3ns3.apps.googleusercontent.com';
+
     // Works on localhost and on the static GitHub Pages copy (API optional, uses local server if running)
     function apiUrl(path) {
       const base = (localStorage.getItem('nexus_api_base_v1') || '').replace(/\/$/, '');
@@ -5582,7 +5586,7 @@
 
     // ==================== GOOGLE CLASSROOM SYNC MODAL ====================
     // Runtime state (googleClientId may already be set by checkGeminiStatus earlier)
-    if (typeof googleClientId === 'undefined') var googleClientId = localStorage.getItem('nexus_google_client_id') || '';
+    if (typeof googleClientId === 'undefined') var googleClientId = localStorage.getItem('nexus_google_client_id') || PUBLIC_GOOGLE_CLIENT_ID;
     var googleTokenClient = null;
     var googleAccessToken = null;
 
@@ -5992,7 +5996,7 @@
       }
       localStorage.setItem(key, '1');
     })();
-    googleClientId = localStorage.getItem('nexus_google_client_id') || googleClientId || '';
+    googleClientId = localStorage.getItem('nexus_google_client_id') || googleClientId || PUBLIC_GOOGLE_CLIENT_ID;
     if (googleClientId) setTimeout(initGoogleOAuthClient, 1500);
 
     // ==================== BOOT SEQUENCE (0-4s loading, 4s reveal + SFX fade -> quiet music) ====================
