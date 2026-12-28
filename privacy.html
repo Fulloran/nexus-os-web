@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Конфиденциальность — NEXUS OS Web</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="shortcut icon" href="./favicon.ico" type="image/x-icon" />
+  <style>
+    :root { color-scheme: dark; --accent: 16, 185, 129; }
+    body { margin: 0; background: #070709; color: #f4f4f5; font: 14px/1.65 Inter, system-ui, -apple-system, sans-serif; }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 48px 20px 72px; }
+    .badge { display: inline-block; font: 600 10px/1 ui-monospace, monospace; letter-spacing: .14em; color: rgb(var(--accent)); border: 1px solid rgba(var(--accent), .4); background: rgba(var(--accent), .12); padding: 7px 10px; border-radius: 8px; }
+    h1 { font-size: 26px; margin: 18px 0 6px; letter-spacing: -.02em; }
+    .sub { color: #a1a1aa; margin: 0 0 28px; }
+    section { background: #111115; border: 1px solid #27272a; border-radius: 16px; padding: 18px 20px; margin-bottom: 14px; }
+    h2 { font-size: 15px; margin: 0 0 8px; }
+    p, li { color: #d4d4d8; margin: 0 0 8px; }
+    ul { margin: 0; padding-left: 20px; }
+    code { font: 12px ui-monospace, monospace; background: #18181b; padding: 2px 5px; border-radius: 5px; color: #6ee7b7; }
+    a { color: #6ee7b7; }
+    footer { margin-top: 26px; color: #71717a; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="badge">NEXUS OS WEB</span>
+    <h1>Политика конфиденциальности</h1>
+    <p class="sub">Последнее обновление: 27 декабря 2026 г.</p>
+
+    <section>
+      <h2>1. Что это за приложение</h2>
+      <p>NEXUS OS Web — публичное одностраничное рабочее пространство в браузере: виджеты, заметки, задачи, расписание, погода, AI-помощник и синхронизация заданий из Google Classroom.</p>
+    </section>
+
+    <section>
+      <h2>2. Где хранятся данные</h2>
+      <p>Все данные пользователя (расположение виджетов, тема, заметки, задачи, настройки, конфиг вида, а также ключ Gemini API и OAuth Client ID, если пользователь их указал) хранятся <b>только в localStorage его браузера</b>. Приложение не имеет собственной базы данных и не отправляет эти данные на серверы владельца сайта.</p>
+      <p>Пользователь может в любой момент удалить данные через настройки браузера или экспортировать их в JSON-файл через раздел «Конфиг вида».</p>
+    </section>
+
+    <section>
+      <h2>3. Доступ к Google Classroom</h2>
+      <p>При нажатии «Войти через Google» приложение запрашивает только разрешения на чтение:</p>
+      <ul>
+        <li><code>classroom.courses.readonly</code> — список активных курсов;</li>
+        <li><code>classroom.coursework.me.readonly</code> — опубликованные задания и статус сдачи.</li>
+      </ul>
+      <p>Токен доступа выдаётся Google Identity Services, используется напрямую из браузера для запросов к <code>classroom.googleapis.com</code> и не передаётся третьим лицам. Приложение не читает письма, файлы, профиль или оценки.</p>
+    </section>
+
+    <section>
+      <h2>4. Сторонние сервисы</h2>
+      <ul>
+        <li><b>Google Identity Services / Google Classroom API</b> — авторизация и чтение заданий (только по запросу пользователя).</li>
+        <li><b>Google Gemini API</b> — обработка запросов AI-помощника и разбор текста заданий (только если пользователь указал свой ключ или запустил локальный сервер).</li>
+        <li><b>Open-Meteo</b> — данные о погоде по выбранному городу.</li>
+        <li><b>GitHub Pages</b> — статическая раздача файлов сайта.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>5. Контакты</h2>
+      <p>Владелец проекта: Fulloran (<a href="https://github.com/Fulloran/nexus-os-web">репозиторий на GitHub</a>). По вопросам обработки данных можно открыть issue в репозитории.</p>
+    </section>
+
+    <footer>© 2026 NEXUS OS Web · Статический сайт, данные остаются в вашем браузере</footer>
+  </div>
+</body>
+</html>
